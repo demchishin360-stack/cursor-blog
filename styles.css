@@ -266,7 +266,7 @@ pre code { background: none; color: inherit; padding: 0; }
 .author-tg svg { width: 20px; height: 20px; fill: var(--accent); }
 .author-tg:hover { border-color: var(--accent); color: var(--accent-hover); box-shadow: 0 8px 20px rgba(105, 190, 225, 0.12); }
 
-.index { margin-top: 2rem; padding: 0; list-style: none; }
+.index { display: grid; gap: 18px; margin-top: 2rem; padding: 0; list-style: none; }
 .toc { margin: 1.5rem 0 2.5rem; padding: clamp(18px, 4vw, 24px); border: 1px solid var(--line); border-radius: var(--user-corner-radius, 16px); background: var(--paper); box-shadow: var(--surface-shadow); }
 .toc-title { margin: 0; color: var(--accent-hover); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
 .toc ol { margin: 0.75rem 0 0; padding-left: 1.25rem; }
