@@ -215,6 +215,18 @@ article > .kicker, article > h1, article > .lede, article > .site-update { max-w
 .article-winter-scene { margin: 0 0 clamp(24px, 4vw, 36px); overflow: hidden; border: 1px solid rgba(239, 211, 190, 0.24); border-radius: var(--user-corner-radius, 20px); background: #171d2d; box-shadow: var(--surface-shadow); }
 .article-winter-scene img { display: block; width: 100%; aspect-ratio: 740 / 250; object-fit: cover; }
 .home { padding-top: clamp(56px, 9vw, 88px); }
+.holiday-update { margin: 0 0 30px; }
+.holiday-banner { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 18px); padding: 14px 18px; border: 1px solid rgba(151, 213, 237, 0.35); border-radius: var(--user-corner-radius, 24px); background: linear-gradient(110deg, rgba(28, 73, 100, 0.82), rgba(54, 41, 79, 0.82)); color: #fff; text-align: center; font-size: clamp(1rem, 3vw, 1.35rem); font-weight: 800; line-height: 1.25; box-shadow: var(--surface-shadow); cursor: pointer; list-style: none; }
+.holiday-banner::-webkit-details-marker { display: none; }
+.holiday-banner::after { content: "＋"; margin-left: auto; font-size: 1rem; opacity: 0.8; }
+.holiday-update[open] .holiday-banner::after { content: "−"; }
+.holiday-banner:hover { border-color: rgba(190, 235, 250, 0.7); }
+.holiday-banner:focus-visible { outline: 3px solid var(--user-accent, #8bdcff); outline-offset: 3px; }
+.holiday-details { margin-top: 12px; padding: 18px 22px; border: 1px solid rgba(151, 213, 237, 0.25); border-radius: var(--user-corner-radius, 24px); background: rgba(15, 32, 49, 0.7); color: var(--text); box-shadow: var(--surface-shadow); }
+.holiday-details p { margin: 0 0 8px; font-weight: 800; }
+.holiday-details ul { margin: 0; padding-left: 1.35em; }
+.holiday-details li + li { margin-top: 6px; }
+.santa-hat { flex: 0 0 auto; font-size: clamp(1.45rem, 5vw, 2rem); line-height: 1; }
 .kicker { margin: 0 0 10px; color: var(--accent-hover); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 
 h1, h2, h3 { font-family: var(--font-body); font-weight: var(--font-weight); }
