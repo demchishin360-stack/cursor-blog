@@ -52,6 +52,9 @@ try {
 } catch {
   savedSettings = {};
 }
+if (!savedSettings || typeof savedSettings !== "object" || Array.isArray(savedSettings)) {
+  savedSettings = {};
+}
 const settings = {
   snow: typeof savedSettings.snow === "boolean" ? savedSettings.snow : defaultSettings.snow,
   snowSize: Number.isFinite(savedSettings.snowSize) ? Math.min(48, Math.max(20, savedSettings.snowSize)) : defaultSettings.snowSize,

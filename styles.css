@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
 :root {
   color-scheme: dark;
   --bg: #0b1828;
@@ -17,8 +19,6 @@
   --surface-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
   --surface-hover-shadow: 0 16px 40px rgba(96, 188, 224, 0.14);
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
@@ -222,7 +222,7 @@ article > .kicker, article > h1, article > .lede, article > .site-update { max-w
 .holiday-update[open] .holiday-banner::after { content: "−"; }
 .holiday-banner:hover { border-color: rgba(190, 235, 250, 0.7); }
 .holiday-banner:focus-visible { outline: 3px solid var(--user-accent, #8bdcff); outline-offset: 3px; }
-.holiday-details { margin-top: 12px; padding: 18px 22px; border: 1px solid rgba(151, 213, 237, 0.25); border-radius: var(--user-corner-radius, 24px); background: rgba(15, 32, 49, 0.7); color: var(--text); box-shadow: var(--surface-shadow); }
+.holiday-details { margin-top: 12px; padding: 18px 22px; border: 1px solid rgba(151, 213, 237, 0.25); border-radius: var(--user-corner-radius, 24px); background: rgba(15, 32, 49, 0.7); color: var(--ink); box-shadow: var(--surface-shadow); }
 .holiday-details p { margin: 0 0 8px; font-weight: 800; }
 .holiday-details ul { margin: 0; padding-left: 1.35em; }
 .holiday-details li + li { margin-top: 6px; }
