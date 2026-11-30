@@ -67,9 +67,8 @@ article h2 { scroll-margin-top: 24px; }
 .lede, .meta { color: var(--muted); }
 .lede { max-width: 62ch; }
 .home .lede { font-size: 1.12rem; }
-.site-update { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 1.2rem 0 0; color: var(--muted); font-size: 0.84rem; }
-.site-update time { color: var(--ink); }
-.site-update-zone { display: inline-flex; gap: 5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.site-update { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 1.2rem 0 0; color: var(--muted); font-size: 0.84rem; }
+.site-update-time { color: var(--ink); }
 .site-update-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #7df2a4; box-shadow: 0 0 12px rgba(125, 242, 164, 0.75); }
 .meta { font-size: 0.92rem; }
 p, li { font-size: 1.05rem; }
