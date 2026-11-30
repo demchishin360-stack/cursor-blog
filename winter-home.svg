@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="640" viewBox="0 0 340 640" fill="none">
+  <defs>
+    <linearGradient id="hill" x1="170" y1="420" x2="170" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDF4FC" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#9FCDE0" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="170" y1="190" x2="170" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78B5C9" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#183C53" stop-opacity=".92"/>
+    </linearGradient>
+  </defs>
+  <g fill="#EAF8FF" fill-opacity=".9">
+    <circle cx="70" cy="92" r="2"/><circle cx="210" cy="62" r="1.7"/>
+    <circle cx="278" cy="150" r="2"/><circle cx="112" cy="196" r="1.5"/>
+    <circle cx="244" cy="235" r="1.5"/><circle cx="44" cy="274" r="1.6"/>
+  </g>
+  <path d="M0 466 70 382l44 46 62-116 88 113 40-48 36 42v221H0V466Z" fill="#A5CBD9" fill-opacity=".38"/>
+  <path d="m50 520 45-84 16 19 65-121 70 119 22-24 72 91v120H50V520Z" fill="url(#hill)"/>
+  <g fill="url(#pine)">
+    <path d="m180 160-52 112h31l-49 91h36l-58 105h184l-58-105h36l-49-91h31l-52-112Z"/>
+    <path d="m57 290-33 72h20L12 420h24L0 480h112l-36-60h24l-32-58h20l-31-72Z"/>
+    <path d="m290 278-32 70h19l-31 57h22l-35 62h108l-35-62h22l-31-57h19l-26-70Z"/>
+  </g>
+  <g fill="#F2FBFF" fill-opacity=".92">
+    <path d="m180 160-24 52h18l-16 31 22-8 22 8-16-31h18l-24-52Z"/>
+    <path d="m57 290-16 36h13l-12 22 15-6 15 6-12-22h13l-16-36Z"/>
+    <path d="m290 278-15 33h12l-11 20 14-5 14 5-11-20h12l-15-33Z"/>
+  </g>
+  <path d="M0 560c61-42 119-35 169-2 58 38 112 39 171-9v91H0v-80Z" fill="#E8F7FC" fill-opacity=".78"/>
+</svg>
