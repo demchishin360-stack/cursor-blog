@@ -26,7 +26,7 @@ body {
   line-height: 1.7;
 }
 
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
 a:hover { color: var(--accent-hover); }
 a:focus-visible { border-radius: 3px; outline: 3px solid var(--accent-hover); outline-offset: 3px; }
 
@@ -75,8 +75,8 @@ p, li { font-size: 1.05rem; }
 ul, ol { padding-left: 1.25rem; }
 li + li { margin-top: 0.35rem; }
 
-code { font-family: inherit; font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
-pre { overflow-x: auto; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--code); color: #fff4e9; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
+code { font-family: inherit; font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { overflow-x: hidden; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--code); color: #fff4e9; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); white-space: pre-wrap; overflow-wrap: anywhere; }
 pre code { background: none; color: inherit; padding: 0; }
 
 .card {
