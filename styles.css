@@ -248,6 +248,50 @@ article h3 {
   font-size: 1.12rem;
 }
 
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 1.6rem 0 0;
+}
+
+.author-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.author-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(29, 43, 79, 0.05);
+  transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+}
+
+.author-tg svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--accent);
+}
+
+.author-tg:hover {
+  border-color: #c8cbfb;
+  color: var(--accent-hover);
+  box-shadow: 0 8px 20px rgba(50, 57, 130, 0.12);
+}
+
 .index {
   margin-top: 2rem;
   padding: 0;
@@ -322,11 +366,16 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   nav a,
+  .author-tg,
   .card {
     transition: none;
   }
 
   .card:hover {
     transform: none;
+  }
+
+  .author-tg:hover {
+    box-shadow: 0 4px 14px rgba(29, 43, 79, 0.05);
   }
 }
