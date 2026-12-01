@@ -198,7 +198,7 @@ header.site {
 
 header.site .wrap {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 16px;
   padding: 22px 0;
@@ -216,6 +216,9 @@ article > .kicker, article > h1, article > .lede, article > .site-update { max-w
 .article-winter-scene img { display: block; width: 100%; aspect-ratio: 740 / 250; object-fit: cover; }
 .home { padding-top: clamp(56px, 9vw, 88px); }
 .holiday-update { margin: 0 0 30px; }
+.daily-fix-notice { display: flex; align-items: center; gap: 12px; margin: -12px 0 26px; padding: 14px 18px; border: 1px solid rgba(125, 242, 164, 0.3); border-radius: var(--user-corner-radius, 18px); background: linear-gradient(110deg, rgba(28, 73, 68, 0.68), rgba(35, 54, 72, 0.75)); color: var(--ink); font-size: 0.95rem; line-height: 1.45; box-shadow: var(--surface-shadow); }
+.daily-fix-notice strong { color: #a4f5bd; }
+.daily-fix-icon { font-size: 1.35rem; }
 .holiday-banner { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 18px); padding: 14px 18px; border: 1px solid rgba(151, 213, 237, 0.35); border-radius: var(--user-corner-radius, 24px); background: linear-gradient(110deg, rgba(28, 73, 100, 0.82), rgba(54, 41, 79, 0.82)); color: #fff; text-align: center; font-size: clamp(1rem, 3vw, 1.35rem); font-weight: 800; line-height: 1.25; box-shadow: var(--surface-shadow); cursor: pointer; list-style: none; }
 .holiday-banner::-webkit-details-marker { display: none; }
 .holiday-banner::after { content: "＋"; margin-left: auto; font-size: 1rem; opacity: 0.8; }
