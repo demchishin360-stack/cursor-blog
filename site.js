@@ -35,7 +35,7 @@ const fontChoices = {
 const defaultSettings = {
   snow: true, snowSize: 36, snowInterval: 4, snowDuration: 8,
   font: "nunito", fontWeight: 600, textSize: 17, articleWidth: 740,
-  theme: "bento", spacing: "normal", accent: "ice", background: "default",
+  theme: "winter", spacing: "normal", accent: "ice", background: "default",
   corners: "round", shadows: "normal", headingStyle: "normal", glow: false,
 };
 const accentChoices = {
@@ -55,9 +55,9 @@ try {
 if (!savedSettings || typeof savedSettings !== "object" || Array.isArray(savedSettings)) {
   savedSettings = {};
 }
-if (savedSettings.version !== 4) {
+if (savedSettings.version !== 5) {
   savedSettings.theme = defaultSettings.theme;
-  savedSettings.version = 4;
+  savedSettings.version = 5;
 }
 const settings = {
   snow: typeof savedSettings.snow === "boolean" ? savedSettings.snow : defaultSettings.snow,
@@ -241,7 +241,7 @@ if (header) {
   const glowToggle = dialog.querySelector("#glow-enabled");
 
   const saveSettings = () => {
-    try { localStorage.setItem(settingsKey, JSON.stringify({ ...settings, version: 4 })); } catch { /* Storage can be unavailable for local files. */ }
+    try { localStorage.setItem(settingsKey, JSON.stringify({ ...settings, version: 5 })); } catch { /* Storage can be unavailable for local files. */ }
   };
   const refreshControls = () => {
     snowToggle.checked = settings.snow && !prefersReducedMotion;
