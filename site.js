@@ -35,7 +35,7 @@ const fontChoices = {
 const defaultSettings = {
   snow: true, snowSize: 36, snowInterval: 4, snowDuration: 8,
   font: "nunito", fontWeight: 600, textSize: 17, articleWidth: 740,
-  theme: "winter", spacing: "normal", accent: "ice", background: "default",
+  theme: "bento", spacing: "normal", accent: "ice", background: "default",
   corners: "round", shadows: "normal", headingStyle: "normal", glow: false,
 };
 const accentChoices = {
@@ -55,6 +55,10 @@ try {
 if (!savedSettings || typeof savedSettings !== "object" || Array.isArray(savedSettings)) {
   savedSettings = {};
 }
+if (savedSettings.version !== 4) {
+  savedSettings.theme = defaultSettings.theme;
+  savedSettings.version = 4;
+}
 const settings = {
   snow: typeof savedSettings.snow === "boolean" ? savedSettings.snow : defaultSettings.snow,
   snowSize: Number.isFinite(savedSettings.snowSize) ? Math.min(48, Math.max(20, savedSettings.snowSize)) : defaultSettings.snowSize,
@@ -64,7 +68,7 @@ const settings = {
   fontWeight: [400, 500, 600, 700, 800].includes(savedSettings.fontWeight) ? savedSettings.fontWeight : defaultSettings.fontWeight,
   textSize: Number.isFinite(savedSettings.textSize) ? Math.min(22, Math.max(14, savedSettings.textSize)) : defaultSettings.textSize,
   articleWidth: Number.isFinite(savedSettings.articleWidth) ? Math.min(1000, Math.max(560, savedSettings.articleWidth)) : defaultSettings.articleWidth,
-  theme: ["winter", "dark", "light"].includes(savedSettings.theme) ? savedSettings.theme : defaultSettings.theme,
+  theme: ["winter", "dark", "light", "editorial", "terminal", "bento"].includes(savedSettings.theme) ? savedSettings.theme : defaultSettings.theme,
   spacing: savedSettings.spacing === "roomy" ? "roomy" : "normal",
   accent: Object.hasOwn(accentChoices, savedSettings.accent) ? savedSettings.accent : defaultSettings.accent,
   background: ["default", "soft", "plain", "aurora"].includes(savedSettings.background) ? savedSettings.background : defaultSettings.background,
@@ -166,6 +170,9 @@ if (header) {
           <option value="winter">Зимняя</option>
           <option value="dark">Тёмная</option>
           <option value="light">Светлая</option>
+          <option value="editorial">Журнальная</option>
+          <option value="terminal">Терминал</option>
+          <option value="bento">Бенто</option>
         </select>
         <label class="settings-range-label" for="spacing-choice"><span>Отступы</span></label>
         <select id="spacing-choice" class="settings-select">
@@ -234,7 +241,7 @@ if (header) {
   const glowToggle = dialog.querySelector("#glow-enabled");
 
   const saveSettings = () => {
-    try { localStorage.setItem(settingsKey, JSON.stringify(settings)); } catch { /* Storage can be unavailable for local files. */ }
+    try { localStorage.setItem(settingsKey, JSON.stringify({ ...settings, version: 4 })); } catch { /* Storage can be unavailable for local files. */ }
   };
   const refreshControls = () => {
     snowToggle.checked = settings.snow && !prefersReducedMotion;
@@ -288,16 +295,19 @@ if (header) {
     settings.snowSize = Number(sizeRange.value);
     sizeOutput.value = `${settings.snowSize} px`;
     saveSettings();
+    updateSnow();
   });
   frequencyRange.addEventListener("input", () => {
     settings.snowInterval = Number(frequencyRange.value);
     frequencyOutput.value = `раз в ${settings.snowInterval} сек.`;
     saveSettings();
+    updateSnow();
   });
   speedRange.addEventListener("input", () => {
     settings.snowDuration = Number(speedRange.value);
     speedOutput.value = `${settings.snowDuration} сек.`;
     saveSettings();
+    updateSnow();
   });
   fontSelect.addEventListener("change", () => {
     settings.font = fontSelect.value;
@@ -388,8 +398,10 @@ function updateSnow() {
     snowZone.className = "snow-zone";
     snowZone.setAttribute("aria-hidden", "true");
     document.body.append(snowZone);
-    snowTimer = window.setTimeout(spawnSnowflake, 900 + Math.random() * 1800);
   }
+
+  window.clearTimeout(snowTimer);
+  snowTimer = window.setTimeout(spawnSnowflake, 900 + Math.random() * 1800);
 }
 
 function spawnSnowflake() {
